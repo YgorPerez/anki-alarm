@@ -19,7 +19,7 @@ catalog:
   typescript: 7.0.2
   # The workspace's Vite is Vite+'s core. They move together.
   vite: npm:@voidzero-dev/vite-plus-core@1.4.0
-  vite-plus: 1.4.0
+  vite-plus: 1.5.1
 
 # One copy of each in the workspace. Vite: Vite+'s, so the web's plugins and `vp` see the same
 # one. React and Tailwind: the phone and the web on one version, which ranges would let drift.
