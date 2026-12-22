@@ -29,7 +29,7 @@
     "@tanstack/charts": "1.1.0",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-query": "^5.105.0",
-    "better-auth": "1.7.14",
+    "better-auth": "1.7.16",
     "effect": "^4.0.6",
     "expo": "~58.0.20",
     "expo-application": "58.1.2",
