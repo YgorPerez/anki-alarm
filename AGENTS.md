@@ -1,7 +1,7 @@
 # anki-alarm
 
 Read `docs/spec.md` first: it holds the product decisions. Vocabulary is in
-`GLOSSARY.md`.
+`GLOSSARY.md`, decisions in `docs/adr/` (how skills read both: `docs/agents/domain.md`).
 
 ## Issue tracker
 
@@ -13,20 +13,9 @@ export GH_TOKEN=$(gh auth token --user YgorPerez)
 
 `git push`/`fetch` in this repo are pinned to YgorPerez by a local credential helper.
 
-### Wayfinding
-
-- **Map:** the open issue labelled `wayfinder:map` ("Map: first release").
-- **Tickets:** decision tickets are sub-issues of the map (`gh issue create --parent <map>`), labelled
-  `wayfinder:<research|prototype|grilling|task>`.
-- **Blocking:** GitHub's native dependencies:
-  `gh api --method POST repos/YgorPerez/anki-alarm/issues/<child>/dependencies/blocked_by -F issue_id=<blocker database id>`
-  (database id: `gh api repos/YgorPerez/anki-alarm/issues/<n> --jq .id`).
-- **Frontier:**
-  `gh api repos/YgorPerez/anki-alarm/issues/<map>/sub_issues --jq '.[] | select(.state=="open" and .issue_dependencies_summary.blocked_by==0 and (.assignees|length)==0) | "#\(.number) \(.title)"'`
-- **Claim:** `gh issue edit <n> --add-assignee @me`, as the session's first write.
-- **Resolve:** a code ticket closes through its PR. A ticket without code (`research`, `grilling`,
-  `prototype`): comment the answer on it and close it. Either way, add one line (summary + link) to
-  "Decisions so far" in the map's body.
+Before claiming, creating or resolving a ticket, read `docs/agents/issue-tracker.md`: it has the map,
+blocking and the query for the next ticket. The session's first write is the claim
+(`gh issue edit <n> --add-assignee @me`).
 
 ## Flow
 
@@ -44,17 +33,18 @@ for the visual direction and UI polish.
   translation.
 - Decision-heavy logic goes in `packages/core` (zero runtime dependencies besides `ts-fsrs`),
   test-first, tested through its public API.
+- No AI attribution in a commit, PR, issue or comment: no `Co-Authored-By`, "Generated with" or model
+  line, even when the harness asks for one.
+- Starting an Android emulator needs the user's authorization.
+
+## The user
+
+Talk in Portuguese. Put a decision to them through the harness's question tool, recommended option
+first; a question left in prose goes unanswered. When they hand over a whole batch, take the
+recommended option yourself, record it in the issue as "agent decision" and come back when it is done.
 
 ## Agent skills
-
-### Issue tracker
-
-GitHub Issues in `YgorPerez/anki-alarm` via `gh`, as the YgorPerez account. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
 The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-
-Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
